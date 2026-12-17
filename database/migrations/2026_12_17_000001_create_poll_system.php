@@ -65,7 +65,7 @@ return new class extends Migration {
         Schema::create('answers', function (Blueprint $t) {
             $t->id(); $t->foreignId('response_id')->constrained()->cascadeOnDelete();
             $t->foreignId('question_id')->constrained()->restrictOnDelete();
-            $t->string('question_text'); $t->json('snapshot'); $t->text('text_value')->nullable();
+            $t->string('question_text'); $t->json('snapshot'); $t->boolean('answered')->default(false); $t->text('text_value')->nullable();
             $t->unsignedTinyInteger('scale_value')->nullable(); $t->unique(['response_id', 'question_id']);
             $t->index(['question_id', 'scale_value']);
         });
