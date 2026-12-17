@@ -29,7 +29,7 @@ class FakeResponseService
                     $token = bin2hex(random_bytes(32));
                     $browser = hash('sha256', $token);
                     $duration = random_int(3, 15) * $poll->questions->count();
-                    $forms[] = ['token' => $token, 'short_link_id' => $link->id, 'browser_hash' => $browser, 'issued_at' => $now->copy()->subSeconds($duration), 'consumed_at' => $now];
+                    $forms[] = ['token' => $token, 'short_link_id' => $link->id, 'browser_hash' => $browser, 'issued_at' => $now->copy()->subSeconds($duration), 'consumed_at' => $now, 'definition' => json_encode(PollSnapshot::capture($poll), JSON_UNESCAPED_UNICODE)];
                     $responses[] = ['poll_id' => $poll->id, 'short_link_id' => $link->id, 'form_token' => $token, 'browser_hash' => $browser, 'ip' => '127.0.0.1', 'user_agent' => 'Pollspace load generator', 'duration' => $duration, 'suspicious' => false, 'excluded' => false, 'created_at' => $now, 'updated_at' => $now];
                     foreach ($poll->questions as $q) {
                         $selected = [];

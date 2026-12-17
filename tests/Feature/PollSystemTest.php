@@ -534,6 +534,38 @@ class PollSystemTest extends TestCase
         $this->assertSame('Первый', $r->answers->first()->snapshot['options'][0]['text']);
     }
 
+    public function test_form_opened_before_text_edit_keeps_the_text_actually_seen(): void
+    {
+        [$poll, $link] = $this->fixture();
+        $form = $this->open($link);
+        $question = $form['poll']->questions->first();
+        $option = $question->options->first();
+        $data = $poll->load('questions.options')->toArray();
+        $data['questions'][0]['text'] = 'Изменённый вопрос';
+        $data['questions'][0]['options'][0]['text'] = 'Изменённый вариант';
+        $this->actingAs($this->admin)->post('/admin/polls/'.$poll->id.'/update', $data)->assertSessionHasNoErrors();
+        $response = app(ParticipationService::class)->submit($link, hash('sha256', 'a'), ['form_token' => $form['token'], 'answers' => [$question->id => $option->id]], '127.0.0.1', 'Test');
+        $answer = $response->answers->first();
+        $this->assertSame('Первый вопрос', $answer->question_text);
+        $this->assertSame('Первый', $answer->snapshot['options'][0]['text']);
+        $this->assertSame('Изменённый вопрос', app(StatisticsService::class)->get($poll)['questions'][0]['text']);
+    }
+
+    public function test_html_zero_required_flag_is_accepted_and_audit_uses_real_positions(): void
+    {
+        $definition = $this->definition();
+        $definition['questions'][0]['required'] = false;
+        [$poll] = $this->fixture($definition);
+        $data = $poll->load('questions.options')->toArray();
+        $data['questions'][0]['required'] = '0';
+        $data['questions'][0]['text'] = 'Исправленный вопрос';
+        $this->actingAs($this->admin)->post('/admin/polls/'.$poll->id.'/update', $data)->assertSessionHasNoErrors();
+        $log = AuditLog::where('entity', 'questions')->where('action', 'updated')->firstOrFail();
+        $this->assertSame(['text' => 'Первый вопрос'], $log->old_values);
+        $this->assertSame(['text' => 'Исправленный вопрос'], $log->new_values);
+        $this->assertSame(1, $poll->questions()->first()->position);
+    }
+
     public function test_all_optional_unanswered_form_can_be_submitted(): void
     {
         $d = $this->definition();

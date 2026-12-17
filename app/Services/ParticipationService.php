@@ -49,9 +49,10 @@ class ParticipationService
                 $link->increment('visits');
             }
             $token = bin2hex(random_bytes(32));
-            DB::table('poll_forms')->insert(['token' => $token, 'short_link_id' => $link->id, 'browser_hash' => $browser, 'issued_at' => now()]);
+            $poll->load('category', 'questions.options');
+            DB::table('poll_forms')->insert(['token' => $token, 'short_link_id' => $link->id, 'browser_hash' => $browser, 'issued_at' => now(), 'definition' => json_encode(PollSnapshot::capture($poll), JSON_UNESCAPED_UNICODE)]);
 
-            return ['done' => false, 'poll' => $poll->load('category', 'questions.options'), 'link' => $link, 'token' => $token];
+            return ['done' => false, 'poll' => $poll, 'link' => $link, 'token' => $token];
         }, 5);
     }
 
@@ -72,6 +73,7 @@ class ParticipationService
                 throw ValidationException::withMessages(['form_token' => 'Форма недействительна. Откройте ссылку заново.']);
             }
             $duration = max(0, now()->timestamp - Carbon::parse($form->issued_at)->timestamp);
+            $definition = json_decode($form->definition, true, 512, JSON_THROW_ON_ERROR);
             $response = PollResponse::create(['poll_id' => $poll->id, 'short_link_id' => $link->id, 'form_token' => $form->token,
                 'browser_hash' => $browser, 'ip' => $ip, 'user_agent' => $agent, 'duration' => $duration, 'suspicious' => $duration < 3 * $poll->questions->count()]);
             foreach ($poll->questions as $q) {
@@ -90,8 +92,9 @@ class ParticipationService
                         throw ValidationException::withMessages(['answers.'.$q->id => 'Квота выбранного варианта исчерпана. Выберите другой.']);
                     }
                 }
-                $snapshot = ['type' => $q->type, 'required' => $q->required, 'position' => $q->position, 'options' => $options->map(fn ($o) => ['id' => $o->id, 'text' => $o->text])->values()->all()];
-                $answer = Answer::create(['response_id' => $response->id, 'question_id' => $q->id, 'question_text' => $q->text, 'snapshot' => $snapshot, 'answered' => $answered,
+                $seen = $definition[$q->id];
+                $snapshot = ['type' => $q->type, 'required' => $q->required, 'position' => $seen['position'], 'options' => $options->map(fn ($o) => ['id' => $o->id, 'text' => $seen['options'][$o->id]])->values()->all()];
+                $answer = Answer::create(['response_id' => $response->id, 'question_id' => $q->id, 'question_text' => $seen['text'], 'snapshot' => $snapshot, 'answered' => $answered,
                     'scale_value' => $q->type === 'scale' && $answered ? (int) $value : null, 'text_value' => $q->type === 'text' ? $value : null]);
                 foreach ($selected as $id) {
                     DB::table('answer_choices')->insert(['answer_id' => $answer->id, 'option_id' => $id]);

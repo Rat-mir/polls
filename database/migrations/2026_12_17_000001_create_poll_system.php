@@ -79,6 +79,7 @@ return new class extends Migration
             $t->foreignId('short_link_id')->constrained()->restrictOnDelete();
             $t->char('browser_hash', 64);
             $t->dateTime('issued_at');
+            $t->json('definition');
             $t->dateTime('consumed_at')->nullable();
             $t->index(['short_link_id', 'browser_hash']);
         });
