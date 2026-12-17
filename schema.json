@@ -1,0 +1,2288 @@
+{
+    "tables": {
+        "answer_choices": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "answer_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "option_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "answer_choices",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "answer_choices",
+                    "Non_unique": 0,
+                    "Key_name": "answer_choices_answer_id_option_id_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "answer_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "answer_choices",
+                    "Non_unique": 0,
+                    "Key_name": "answer_choices_answer_id_option_id_unique",
+                    "Seq_in_index": 2,
+                    "Column_name": "option_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "answer_choices",
+                    "Non_unique": 1,
+                    "Key_name": "answer_choices_option_id_foreign",
+                    "Seq_in_index": 1,
+                    "Column_name": "option_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "answers": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "response_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "question_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "question_text",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "snapshot",
+                    "COLUMN_TYPE": "json",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "answered",
+                    "COLUMN_TYPE": "tinyint(1)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "text_value",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "scale_value",
+                    "COLUMN_TYPE": "tinyint unsigned",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "answers",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "answers",
+                    "Non_unique": 0,
+                    "Key_name": "answers_response_id_question_id_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "response_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "answers",
+                    "Non_unique": 0,
+                    "Key_name": "answers_response_id_question_id_unique",
+                    "Seq_in_index": 2,
+                    "Column_name": "question_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "answers",
+                    "Non_unique": 1,
+                    "Key_name": "answers_question_id_scale_value_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "question_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "answers",
+                    "Non_unique": 1,
+                    "Key_name": "answers_question_id_scale_value_index",
+                    "Seq_in_index": 2,
+                    "Column_name": "scale_value",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "YES",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "api_tokens": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "user_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "token_hash",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI"
+                },
+                {
+                    "COLUMN_NAME": "revoked_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "api_tokens",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "api_tokens",
+                    "Non_unique": 0,
+                    "Key_name": "api_tokens_token_hash_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "token_hash",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "api_tokens",
+                    "Non_unique": 1,
+                    "Key_name": "api_tokens_user_id_foreign",
+                    "Seq_in_index": 1,
+                    "Column_name": "user_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "audit_logs": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "user_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "ip",
+                    "COLUMN_TYPE": "varchar(45)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "action",
+                    "COLUMN_TYPE": "varchar(32)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "entity",
+                    "COLUMN_TYPE": "varchar(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "entity_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "old_values",
+                    "COLUMN_TYPE": "json",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "new_values",
+                    "COLUMN_TYPE": "json",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "audit_logs",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "audit_logs",
+                    "Non_unique": 1,
+                    "Key_name": "audit_logs_entity_entity_id_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "entity",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "audit_logs",
+                    "Non_unique": 1,
+                    "Key_name": "audit_logs_entity_entity_id_index",
+                    "Seq_in_index": 2,
+                    "Column_name": "entity_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "audit_logs",
+                    "Non_unique": 1,
+                    "Key_name": "audit_logs_user_id_created_at_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "user_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "YES",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "audit_logs",
+                    "Non_unique": 1,
+                    "Key_name": "audit_logs_user_id_created_at_index",
+                    "Seq_in_index": 2,
+                    "Column_name": "created_at",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "audit_logs",
+                    "Non_unique": 1,
+                    "Key_name": "audit_logs_created_at_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "created_at",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "categories": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "title",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "normalized_title",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI"
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "categories",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 7,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "categories",
+                    "Non_unique": 0,
+                    "Key_name": "categories_normalized_title_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "normalized_title",
+                    "Collation": "A",
+                    "Cardinality": 7,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "link_visits": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "short_link_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "browser_hash",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "last_counted_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "link_visits",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "link_visits",
+                    "Non_unique": 0,
+                    "Key_name": "link_visits_short_link_id_browser_hash_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "short_link_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "link_visits",
+                    "Non_unique": 0,
+                    "Key_name": "link_visits_short_link_id_browser_hash_unique",
+                    "Seq_in_index": 2,
+                    "Column_name": "browser_hash",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "options": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "question_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "text",
+                    "COLUMN_TYPE": "varchar(128)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "normalized_text",
+                    "COLUMN_TYPE": "varchar(128)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "position",
+                    "COLUMN_TYPE": "tinyint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "quota",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "used",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "options",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "options",
+                    "Non_unique": 0,
+                    "Key_name": "options_question_id_normalized_text_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "question_id",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "options",
+                    "Non_unique": 0,
+                    "Key_name": "options_question_id_normalized_text_unique",
+                    "Seq_in_index": 2,
+                    "Column_name": "normalized_text",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "poll_forms": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "token",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "short_link_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "browser_hash",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "issued_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "definition",
+                    "COLUMN_TYPE": "json",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "consumed_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "poll_forms",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "token",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "poll_forms",
+                    "Non_unique": 1,
+                    "Key_name": "poll_forms_short_link_id_browser_hash_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "short_link_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "poll_forms",
+                    "Non_unique": 1,
+                    "Key_name": "poll_forms_short_link_id_browser_hash_index",
+                    "Seq_in_index": 2,
+                    "Column_name": "browser_hash",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "polls": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "category_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "title",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "description",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "status",
+                    "COLUMN_TYPE": "enum('draft','published','closed')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "starts_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "ends_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "deleted_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": "MUL"
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "polls",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "polls",
+                    "Non_unique": 1,
+                    "Key_name": "polls_category_id_foreign",
+                    "Seq_in_index": 1,
+                    "Column_name": "category_id",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "polls",
+                    "Non_unique": 1,
+                    "Key_name": "polls_deleted_at_created_at_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "deleted_at",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "YES",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "polls",
+                    "Non_unique": 1,
+                    "Key_name": "polls_deleted_at_created_at_index",
+                    "Seq_in_index": 2,
+                    "Column_name": "created_at",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "YES",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "polls",
+                    "Non_unique": 1,
+                    "Key_name": "polls_title_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "title",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "polls",
+                    "Non_unique": 1,
+                    "Key_name": "polls_status_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "status",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "questions": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "poll_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "type",
+                    "COLUMN_TYPE": "enum('single','multiple','scale','text')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "text",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "required",
+                    "COLUMN_TYPE": "tinyint(1)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "position",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "min_choices",
+                    "COLUMN_TYPE": "tinyint unsigned",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "max_choices",
+                    "COLUMN_TYPE": "tinyint unsigned",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "scale_max",
+                    "COLUMN_TYPE": "tinyint unsigned",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "questions",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "questions",
+                    "Non_unique": 0,
+                    "Key_name": "questions_poll_id_position_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "poll_id",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "questions",
+                    "Non_unique": 0,
+                    "Key_name": "questions_poll_id_position_unique",
+                    "Seq_in_index": 2,
+                    "Column_name": "position",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "responses": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "poll_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "short_link_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "form_token",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI"
+                },
+                {
+                    "COLUMN_NAME": "browser_hash",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "ip",
+                    "COLUMN_TYPE": "varchar(45)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "user_agent",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "duration",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "suspicious",
+                    "COLUMN_TYPE": "tinyint(1)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "excluded",
+                    "COLUMN_TYPE": "tinyint(1)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "responses",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "responses",
+                    "Non_unique": 0,
+                    "Key_name": "responses_short_link_id_browser_hash_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "short_link_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "responses",
+                    "Non_unique": 0,
+                    "Key_name": "responses_short_link_id_browser_hash_unique",
+                    "Seq_in_index": 2,
+                    "Column_name": "browser_hash",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "responses",
+                    "Non_unique": 0,
+                    "Key_name": "responses_form_token_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "form_token",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "responses",
+                    "Non_unique": 1,
+                    "Key_name": "responses_poll_id_excluded_created_at_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "poll_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "responses",
+                    "Non_unique": 1,
+                    "Key_name": "responses_poll_id_excluded_created_at_index",
+                    "Seq_in_index": 2,
+                    "Column_name": "excluded",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "responses",
+                    "Non_unique": 1,
+                    "Key_name": "responses_poll_id_excluded_created_at_index",
+                    "Seq_in_index": 3,
+                    "Column_name": "created_at",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "YES",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "responses",
+                    "Non_unique": 1,
+                    "Key_name": "responses_poll_id_suspicious_created_at_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "poll_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "responses",
+                    "Non_unique": 1,
+                    "Key_name": "responses_poll_id_suspicious_created_at_index",
+                    "Seq_in_index": 2,
+                    "Column_name": "suspicious",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "responses",
+                    "Non_unique": 1,
+                    "Key_name": "responses_poll_id_suspicious_created_at_index",
+                    "Seq_in_index": 3,
+                    "Column_name": "created_at",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "YES",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "short_links": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "poll_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "code",
+                    "COLUMN_TYPE": "varchar(9)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI"
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "active",
+                    "COLUMN_TYPE": "tinyint(1)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "limit",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "expires_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "visits",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "completed",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "deleted_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "short_links",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "short_links",
+                    "Non_unique": 0,
+                    "Key_name": "short_links_code_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "code",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "short_links",
+                    "Non_unique": 1,
+                    "Key_name": "short_links_poll_id_foreign",
+                    "Seq_in_index": 1,
+                    "Column_name": "poll_id",
+                    "Collation": "A",
+                    "Cardinality": 1,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "users": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "email",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI"
+                },
+                {
+                    "COLUMN_NAME": "email_verified_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "password",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "remember_token",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "login",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI"
+                },
+                {
+                    "COLUMN_NAME": "role",
+                    "COLUMN_TYPE": "enum('admin','analyst')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "users",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 2,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "users",
+                    "Non_unique": 0,
+                    "Key_name": "users_email_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "email",
+                    "Collation": "A",
+                    "Cardinality": 2,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "users",
+                    "Non_unique": 0,
+                    "Key_name": "users_login_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "login",
+                    "Collation": "A",
+                    "Cardinality": 2,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "cache": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "key",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "value",
+                    "COLUMN_TYPE": "mediumtext",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "expiration",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "cache",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "key",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "cache",
+                    "Non_unique": 1,
+                    "Key_name": "cache_expiration_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "expiration",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "cache_locks": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "key",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "owner",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "expiration",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "cache_locks",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "key",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "cache_locks",
+                    "Non_unique": 1,
+                    "Key_name": "cache_locks_expiration_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "expiration",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "failed_jobs": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "uuid",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "UNI"
+                },
+                {
+                    "COLUMN_NAME": "connection",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "queue",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "payload",
+                    "COLUMN_TYPE": "longtext",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "exception",
+                    "COLUMN_TYPE": "longtext",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "failed_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "failed_jobs",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "failed_jobs",
+                    "Non_unique": 0,
+                    "Key_name": "failed_jobs_uuid_unique",
+                    "Seq_in_index": 1,
+                    "Column_name": "uuid",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "job_batches": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "total_jobs",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "pending_jobs",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "failed_jobs",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "failed_job_ids",
+                    "COLUMN_TYPE": "longtext",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "options",
+                    "COLUMN_TYPE": "mediumtext",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "cancelled_at",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "finished_at",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "job_batches",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "jobs": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "queue",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "payload",
+                    "COLUMN_TYPE": "longtext",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "attempts",
+                    "COLUMN_TYPE": "tinyint unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "reserved_at",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "available_at",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "jobs",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "jobs",
+                    "Non_unique": 1,
+                    "Key_name": "jobs_queue_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "queue",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "migrations": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int unsigned",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "migration",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "batch",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "migrations",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 2,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "password_reset_tokens": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "email",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "token",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "password_reset_tokens",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "email",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        },
+        "sessions": {
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "PRI"
+                },
+                {
+                    "COLUMN_NAME": "user_id",
+                    "COLUMN_TYPE": "bigint unsigned",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": "MUL"
+                },
+                {
+                    "COLUMN_NAME": "ip_address",
+                    "COLUMN_TYPE": "varchar(45)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "user_agent",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "payload",
+                    "COLUMN_TYPE": "longtext",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": ""
+                },
+                {
+                    "COLUMN_NAME": "last_activity",
+                    "COLUMN_TYPE": "int",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_KEY": "MUL"
+                }
+            ],
+            "indexes": [
+                {
+                    "Table": "sessions",
+                    "Non_unique": 0,
+                    "Key_name": "PRIMARY",
+                    "Seq_in_index": 1,
+                    "Column_name": "id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "sessions",
+                    "Non_unique": 1,
+                    "Key_name": "sessions_user_id_foreign",
+                    "Seq_in_index": 1,
+                    "Column_name": "user_id",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "YES",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                },
+                {
+                    "Table": "sessions",
+                    "Non_unique": 1,
+                    "Key_name": "sessions_last_activity_index",
+                    "Seq_in_index": 1,
+                    "Column_name": "last_activity",
+                    "Collation": "A",
+                    "Cardinality": 0,
+                    "Sub_part": null,
+                    "Packed": null,
+                    "Null": "",
+                    "Index_type": "BTREE",
+                    "Comment": "",
+                    "Index_comment": "",
+                    "Visible": "YES",
+                    "Expression": null
+                }
+            ]
+        }
+    },
+    "foreign_keys": [
+        {
+            "TABLE_NAME": "answers",
+            "COLUMN_NAME": "question_id",
+            "REFERENCED_TABLE_NAME": "questions",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "answers",
+            "COLUMN_NAME": "response_id",
+            "REFERENCED_TABLE_NAME": "responses",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "CASCADE"
+        },
+        {
+            "TABLE_NAME": "answer_choices",
+            "COLUMN_NAME": "answer_id",
+            "REFERENCED_TABLE_NAME": "answers",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "CASCADE"
+        },
+        {
+            "TABLE_NAME": "answer_choices",
+            "COLUMN_NAME": "option_id",
+            "REFERENCED_TABLE_NAME": "options",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "api_tokens",
+            "COLUMN_NAME": "user_id",
+            "REFERENCED_TABLE_NAME": "users",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "audit_logs",
+            "COLUMN_NAME": "user_id",
+            "REFERENCED_TABLE_NAME": "users",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "SET NULL"
+        },
+        {
+            "TABLE_NAME": "link_visits",
+            "COLUMN_NAME": "short_link_id",
+            "REFERENCED_TABLE_NAME": "short_links",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "CASCADE"
+        },
+        {
+            "TABLE_NAME": "options",
+            "COLUMN_NAME": "question_id",
+            "REFERENCED_TABLE_NAME": "questions",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "CASCADE"
+        },
+        {
+            "TABLE_NAME": "polls",
+            "COLUMN_NAME": "category_id",
+            "REFERENCED_TABLE_NAME": "categories",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "poll_forms",
+            "COLUMN_NAME": "short_link_id",
+            "REFERENCED_TABLE_NAME": "short_links",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "questions",
+            "COLUMN_NAME": "poll_id",
+            "REFERENCED_TABLE_NAME": "polls",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "CASCADE"
+        },
+        {
+            "TABLE_NAME": "responses",
+            "COLUMN_NAME": "form_token",
+            "REFERENCED_TABLE_NAME": "poll_forms",
+            "REFERENCED_COLUMN_NAME": "token",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "responses",
+            "COLUMN_NAME": "poll_id",
+            "REFERENCED_TABLE_NAME": "polls",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "responses",
+            "COLUMN_NAME": "short_link_id",
+            "REFERENCED_TABLE_NAME": "short_links",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        },
+        {
+            "TABLE_NAME": "sessions",
+            "COLUMN_NAME": "user_id",
+            "REFERENCED_TABLE_NAME": "users",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "SET NULL"
+        },
+        {
+            "TABLE_NAME": "short_links",
+            "COLUMN_NAME": "poll_id",
+            "REFERENCED_TABLE_NAME": "polls",
+            "REFERENCED_COLUMN_NAME": "id",
+            "DELETE_RULE": "RESTRICT"
+        }
+    ]
+}

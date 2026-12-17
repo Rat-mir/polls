@@ -101,7 +101,7 @@ class ParticipationService
                 }
             }
             $link->increment('completed');
-            DB::table('poll_forms')->where('token',$form->token)->update(['consumed_at' => now()]);
+            DB::table('poll_forms')->where('token', $form->token)->update(['consumed_at' => now()]);
 
             return $response;
         }, 5);

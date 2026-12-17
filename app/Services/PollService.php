@@ -143,7 +143,7 @@ class PollService
             } while (Poll::withTrashed()->where('title', $title)->exists());
             $copy = Poll::create(['title' => $title, 'description' => $poll->description, 'category_id' => $poll->category_id, 'starts_at' => $poll->starts_at, 'ends_at' => $poll->ends_at, 'status' => 'draft']);
             foreach ($poll->questions as $q) {
-                $this->createQuestion($copy,$q->toArray(),$q->position);
+                $this->createQuestion($copy, $q->toArray(), $q->position);
             }
 
             return $copy;

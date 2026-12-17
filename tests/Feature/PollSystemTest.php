@@ -2,9 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\AuditLog;
-
 use App\Models\ApiToken;
+use App\Models\AuditLog;
 use App\Models\Category;
 use App\Models\Option;
 use App\Models\Poll;
@@ -573,10 +572,10 @@ class PollSystemTest extends TestCase
         $d = $this->definition();
         $d['questions'][0]['required'] = false;
         [$p,$l] = $this->fixture($d);
-        $browser = str_repeat('f',64);
-        $f = $this->open($l,$browser);
-        $this->withCookie('poll_browser',$browser)->post('/'.$l->code,['form_token' => $f['token']])->assertRedirect('/survey/thanks');
+        $browser = str_repeat('f', 64);
+        $f = $this->open($l, $browser);
+        $this->withCookie('poll_browser', $browser)->post('/'.$l->code, ['form_token' => $f['token']])->assertRedirect('/survey/thanks');
         $this->assertFalse((bool) PollResponse::first()->answers->first()->answered);
-        $this->assertSame(1,app(StatisticsService::class)->get($p)['questions'][0]['skipped']);
+        $this->assertSame(1, app(StatisticsService::class)->get($p)['questions'][0]['skipped']);
     }
 }
