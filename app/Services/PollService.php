@@ -27,6 +27,8 @@ class PollService {
                 foreach (array_values($data['questions']) as $i=>$item) {
                     $q=$questions->firstWhere('id',(int)$item['id']);
                     $q->fill(['text'=>$item['text'],'position'=>$i+1]); $q->save();
+                    // Texts may be exchanged between options; free normalized keys first.
+                    foreach ($q->options as $option) { $option->normalized_text='~'.bin2hex(random_bytes(16)); $option->saveQuietly(); }
                     foreach ($item['options']??[] as $o) { $option=$q->options->firstWhere('id',(int)$o['id']); $option->update(['text'=>$o['text'],'normalized_text'=>mb_strtolower(trim($o['text']))]); }
                 }
             }

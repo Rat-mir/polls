@@ -6,7 +6,7 @@ class PollRequest extends AdminRequest {
     public static function definitionRules(): array {
         return [
             'title'=>'required|string|min:3|max:255','description'=>'required|string|max:2000',
-            'category_id'=>'required|integer|exists:categories,id','starts_at'=>'nullable|date','ends_at'=>'nullable|date|after:starts_at',
+            'category_id'=>'required|integer|exists:categories,id','starts_at'=>'nullable|date','ends_at'=>'nullable|date',
             'questions'=>'required|array|min:1','questions.*'=>'required|array',
             'questions.*.id'=>'nullable|integer','questions.*.type'=>'required|in:single,multiple,scale,text',
             'questions.*.text'=>'required|string|min:3|max:255','questions.*.required'=>'required|boolean',
@@ -17,7 +17,12 @@ class PollRequest extends AdminRequest {
             'questions.*.options.*.quota'=>'nullable|integer|min:1|max:4294967295',
         ];
     }
-    public function withValidator(Validator $validator): void { $validator->after(fn ($v) => self::validateTypes($v,$this->input('questions',[]))); }
+    public function withValidator(Validator $validator): void {
+        $validator->after(function ($v) {
+            self::validateTypes($v,$this->input('questions',[]));
+            if (!$v->errors()->has('starts_at') && !$v->errors()->has('ends_at') && $this->filled('starts_at') && $this->filled('ends_at') && \App\Support\Time::utc($this->input('ends_at'))->lte(\App\Support\Time::utc($this->input('starts_at')))) $v->errors()->add('ends_at','Окончание должно быть позже начала.');
+        });
+    }
     public static function validateTypes(Validator $v, mixed $questions): void {
         if (!is_array($questions)) return;
         foreach ($questions as $i=>$q) {
