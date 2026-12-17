@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\AuditLog;
+
 use App\Models\ApiToken;
 use App\Models\Category;
 use App\Models\Option;

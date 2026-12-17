@@ -1,59 +1,148 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Pollspace — Admin Polls, вариант 5E
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Учебная система управления публичными опросами: Laravel 12, PHP 8.2+, MySQL 8, Blade и обычный JavaScript. Админ-панель, вход и роли реализованы вручную. Готовых админок и стартовых наборов аутентификации нет. Node.js и сборка frontend для запуска не требуются.
 
-## About Laravel
+Вариант: **`XXXX-XXXX`, `[A-Z0-9]`, `Asia/Yekaterinburg`, 3 секунды на вопрос, E — квоты на варианты single**. Интерфейс на русском. Все временные значения в БД — UTC.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Быстрый запуск
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Нужны PHP 8.2+ с `pdo_mysql`, `mbstring`, `openssl`, `dom`, `xml`, `ctype`, `fileinfo`, `tokenizer`, Composer 2 и MySQL 8. Таблицы создаются миграциями.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. Распакуйте проект, сохраните скрытую папку `.git`.
+2. Запустите MySQL 8 и создайте две **отдельные** базы:
 
-## Learning Laravel
+```sql
+CREATE DATABASE admin_polls CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE admin_polls_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+3. В терминале из корня проекта:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```sh
+composer install
+```
 
-## Laravel Sponsors
+4. Скопируйте `.env.example` в `.env`. В PowerShell:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```powershell
+Copy-Item .env.example .env
+```
 
-### Premium Partners
+5. Укажите в `.env` свои `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`. По умолчанию используется база `admin_polls` и порт `3306`.
+6. Выполните:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```sh
+php artisan key:generate
+php artisan migrate:fresh --seed
+php artisan serve --host=127.0.0.1 --port=8000
+```
 
-## Contributing
+`migrate:fresh` очищает **указанную в .env базу**; для проекта используйте выделенную `admin_polls`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Админ-панель: [http://127.0.0.1:8000/admin](http://127.0.0.1:8000/admin).
+Демонстрационная публичная ссылка: [http://127.0.0.1:8000/DEMO-0001](http://127.0.0.1:8000/DEMO-0001).
 
-## Code of Conduct
+| Роль | Логин | Пароль |
+|---|---|---|
+| Администратор | `admin` | `toor` |
+| Аналитик | `analyst` | `an@lyst-2026` |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Сидер загружает **7 категорий и 7 опросов** из `database/seeders/media/`. Это копии предоставленных `categories.json` и `polls.json`. Статусы и периоды сохранены. Для каждого опроса добавлена демонстрационная ссылка `DEMO-0001` … `DEMO-0007`. Черновики, закрытые и истёкшие опросы по своим ссылкам недоступны согласно таблице условий задания.
 
-## Security Vulnerabilities
+### Windows / OSPanel
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Выберите PHP 8.3 и MySQL 8.0 в OSPanel и используйте его терминал. При отсутствии `php` в PATH можно вызывать установленный интерпретатор явно:
 
-## License
+```powershell
+& 'C:\OSPanel\modules\PHP-8.3\php.exe' artisan serve
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Для текущей рабочей копии подготовлена локальная `.env` с портом MySQL `3308`; в ZIP она не включена. Порт `3308` относится к отдельному экземпляру MySQL, созданному при проверке проекта. На другом компьютере настройте собственное подключение.
+
+## Работа с приложением
+
+Создайте черновик, добавьте вопросы и варианты. Для single поле «Квота» задаёт максимальное число выборов; пустое поле означает отсутствие ограничения. Квоты меняются в черновике. При публикации структура фиксируется. После первого ответа дополнительно защищаются категория и порядок вопросов. Тексты остаются редактируемыми, снимки в ответах сохраняют прежние формулировки.
+
+На вкладке «Короткие ссылки» создайте именованную ссылку, при необходимости задайте лимит и срок. Скопируйте полный URL участникам. Ответы, статистика, исключение прохождений и экспорт доступны на соответствующих вкладках. Удалённые опросы находятся в отдельном разделе и доступны только для чтения. Восстановления нет.
+
+URL списков содержит фильтры и сортировку. Даты фильтров понимаются по Екатеринбургу; поле «по» включает весь выбранный день. API-токен показывается один раз. После обновления страницы уведомления исчезают.
+
+## Тесты
+
+```sh
+php artisan config:clear
+php artisan test
+```
+
+`phpunit.xml` принудительно использует MySQL и базу `admin_polls_test`. Создайте её до запуска. Хост, порт, пользователь и пароль берутся из `.env`; если тестовое подключение отличается, скопируйте `.env` в `.env.testing` и измените подключение там. Не запускайте параллельно два набора тестов в одной тестовой базе.
+
+Есть feature-тесты для ролей, входа, блокировки, вложенной валидации, отката транзакции, редактирования, кодов ответа, одноразовых форм, квот, лимитов, истории текстов, CSV, API, дат, XSS, агрегатов и генератора. Два теста запускают отдельные PHP-процессы с общим стартовым барьером и проверяют гонки на MySQL. Они не используют SQLite.
+
+Результаты и нагрузочные измерения — [VALIDATION.md](VALIDATION.md). Матрица требований — [CRITERIA.md](CRITERIA.md).
+
+## Нагрузочная проверка
+
+```sh
+php artisan polls:fake-responses 1 50000
+php -d memory_limit=128M scripts/benchmark-export.php 1 storage/app/benchmark.csv
+```
+
+Генератор создаёт корректные связанные ответы пакетами, учитывает квоты и увеличивает счётчики специальной ссылки «Нагрузочная проверка». Исчерпание квоты обязательного вопроса останавливает генерацию с ошибкой и откатывает текущий пакет. Предыдущие пакеты сохраняются. Для нагрузки используйте отдельную базу и опрос без ограничивающих квот.
+
+CSV: UTF-8 BOM, разделитель `;`, одна строка на прохождение. Колонки вопросов имеют стабильный ID; внутри ячейки хранится **текст вопроса на момент открытия формы: исторический ответ**. Это позволяет сохранить старые формулировки при нескольких редакциях вопроса в одном экспорте. Выбранные варианты разделены ` | `. Формулы электронных таблиц нейтрализуются апострофом. Экспорт использует фильтры списка и включает исключённые ответы с соответствующей отметкой.
+
+Для проверки статистики на 20 вопросах и 10 000 прохождениях:
+
+```sh
+php -d memory_limit=128M scripts/benchmark-statistics.php
+```
+
+Этот скрипт требует базу с именем, заканчивающимся на `_benchmark`, и добавляет в неё тестовый опрос. Базу сначала разверните обычными миграциями и сидером.
+
+## HTTP-контракт
+
+| Метод | Путь | Доступ |
+|---|---|---|
+| GET / POST | `/admin/login` | Вход по логину и паролю |
+| POST | `/admin/logout` | Авторизованные сотрудники |
+| GET / POST | `/{code}` | Анонимный участник, проверки по таблице задания |
+| GET | `/admin/polls/{poll}/responses/export` | Администратор, аналитик |
+| GET | `/api/polls/{poll}/stats` | Bearer-токен |
+
+Изменяющие административные действия выполняются POST-запросами с CSRF. Остальные маршруты перечисляет `php artisan route:list`. API возвращает `401` без действующего токена, `404` для отсутствующего/удалённого опроса, `429` после 60 запросов в минуту на токен.
+
+```sh
+curl -H "Authorization: Bearer YOUR_TOKEN" http://127.0.0.1:8000/api/polls/1/stats
+```
+
+Тело содержит `poll.id`, `title`, `status`, `responses_count` и `questions` с `id`, `type`, `text`, `answered`; для вариантов — `options[].id/text/count/percent`, шкалы — `average/median/distribution`, текста — `latest`. Для необязательных вопросов добавлен `skipped`. Исключённые прохождения не учитываются.
+
+## Структура и материалы
+
+| Материал | Назначение |
+|---|---|
+| `app/Http/Requests` | Валидация входных данных |
+| `app/Policies/AccessPolicy.php` | Серверная проверка ролей |
+| `app/Services` | Прохождение, снимки, квоты, копирование, ссылки, SQL-статистика и CSV |
+| `app/Observers/AuditObserver.php` | Централизованный журнал изменений |
+| `database/migrations` | Все таблицы, FK и индексы |
+| `ERD_scheme.png`, `ERD_scheme.svg` | Изображение схемы, включая служебные таблицы Laravel |
+| `ERD_scheme.dot`, `schema.json` | Воспроизводимый источник схемы и полные метаданные индексов |
+| `db-dump.sql` | Дамп чистой базы после сидирования |
+| `DECISIONS.md` | Принятые решения и ограничения |
+| `AI_USAGE.md` | Использование ИИ и исправленные ошибки |
+| `DEFENSE.md` | План демонстрации и вопросы для подготовки |
+
+`db-dump.sql` — дополнительный материал: основной способ развёртывания — миграции. Для импорта в отдельную пустую базу используйте MySQL CLI (`mysql ... admin_polls < db-dump.sql` в cmd/bash) или импорт SQL в клиенте БД. Не запускайте сидер поверх импортированного дампа.
+
+ERD сформирована из `information_schema` после миграций. Перегенерация при изменении БД:
+
+```sh
+php scripts/export-schema.php
+dot -Tsvg ERD_scheme.dot -o ERD_scheme.svg
+dot -Tpng ERD_scheme.dot -o ERD_scheme.png
+```
+
+Graphviz нужен только для перегенерации изображения, не для работы приложения. В `.git` сохранена реальная история этапов разработки; коммиты не датировались задним числом. Архив содержит историю, исходники и материалы без `vendor`, `.env` и временных данных. После распаковки выполните `composer install`.
+
+Справочная документация: [Laravel 12: транзакции](https://laravel.com/docs/12.x/database#database-transactions), [блокировки](https://laravel.com/docs/12.x/queries#pessimistic-locking), [Form Request](https://laravel.com/docs/12.x/validation#form-request-validation), [Policy](https://laravel.com/docs/12.x/authorization#creating-policies).
