@@ -7,6 +7,14 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 class AnswerRequest extends FormRequest {
+    protected function prepareForValidation(): void {
+        if (!$this->has('answers')) $this->merge(['answers'=>[]]);
+        $answers=$this->input('answers');
+        if (is_array($answers)) {
+            foreach ($answers as &$value) { if (is_string($value)) $value=trim($value); if ($value===[]) $value=null; }
+            $this->merge(['answers'=>$answers]);
+        }
+    }
     public function authorize(): bool {
         $link=ShortLink::withTrashed()->with('poll')->where('code',$this->route('code'))->first();
         $state=app(ParticipationService::class)->check($link,$this->attributes->get('browser_hash'));
